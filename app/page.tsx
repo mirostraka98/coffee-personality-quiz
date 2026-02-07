@@ -4,6 +4,7 @@ import { useState } from "react";
 import { questions, PersonalityType } from "./data/quizData";
 import QuizQuestion from "./components/QuizQuestion";
 import Results from "./components/Results";
+import Fireworks from "./components/Fireworks";
 
 type QuizState = "welcome" | "questions" | "results";
 
@@ -91,11 +92,14 @@ export default function Home() {
       )}
 
       {state === "results" && (
-        <Results
-          scores={scores}
-          totalQuestions={questions.length}
-          onRetake={handleRetake}
-        />
+        <>
+          <Fireworks duration={3000} />
+          <Results
+            scores={scores}
+            totalQuestions={questions.length}
+            onRetake={handleRetake}
+          />
+        </>
       )}
     </div>
   );
